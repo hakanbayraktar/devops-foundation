@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Kapsamlı Eğitim Dokümanı</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --warning: #f59e0b;
+      --warning-soft: #fffbeb;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --sidebar-w: 290px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263244;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-dark: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --accent: #38bdf8;
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(124, 58, 237, 0.16);
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--purple));
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 900;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 22px 20px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .sidebar-tools {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .icon-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .toc {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px 28px;
+    }
+
+    .toc-group {
+      margin-bottom: 10px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .toc-link:hover {
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .toc-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .toc-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .toc-sub {
+      list-style: none;
+      margin: 2px 0 4px 28px;
+      border-left: 1px solid var(--border);
+      padding-left: 10px;
+    }
+
+    .toc-sub a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding: 3.5px 6px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .toc-sub a:hover,
+    .toc-sub a.active {
+      color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 850;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 36px 48px 80px;
+      max-width: 1120px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #4c1d95 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 44px 42px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.35rem;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .meta-pill {
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    /* Sections */
+    .module {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 38px;
+      margin-bottom: 34px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 24px;
+    }
+
+    .module-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .module-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .module-header h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .module-header .module-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    h3 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 28px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid var(--primary);
+      scroll-margin-top: 24px;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 18px 0 8px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    ul, ol {
+      margin: 0 0 16px 22px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 18px 0 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 18px 0 22px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .card ul {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 20px 0;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .callout.success {
+      border-left-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .callout.warning {
+      border-left-color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .callout.purple {
+      border-left-color: var(--purple);
+      background: var(--purple-soft);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .callout p:last-child,
+    .callout ul:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--surface-alt);
+    }
+
+    /* Code Blocks */
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      margin: 16px 0 22px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    code {
+      font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+      font-size: 0.86em;
+      background: var(--surface-alt);
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-amber { background: var(--warning-soft); color: var(--warning); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+
+    /* SVG Diagram Container */
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin: 20px 0 24px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Details / Collapsible */
+    details {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin: 16px 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details[open] summary {
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Interactive Checklist */
+    .checklist {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      margin-bottom: 8px;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .doc-footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 24px 0 10px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .grid-5 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+      .mobile-header { display: flex; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,0.4); }
+      .main { margin-left: 0; padding: 22px 18px 60px; }
+      .module { padding: 24px 20px; }
+      .hero { padding: 28px 22px; }
+      .hero h1 { font-size: 1.75rem; }
+      .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+    }
+
+    /* Print */
+    @media print {
+      .sidebar, .mobile-header, #progress-bar, .no-print { display: none !important; }
+      .main { margin-left: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .module { break-inside: avoid-page; box-shadow: none; border: 1px solid #cbd5e1; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header no-print">
+    <div class="brand">
+      <span class="brand-badge">DO</span>
+      <span>DevOps Eğitim Rehberi</span>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="icon-btn" onclick="toggleTheme()" title="Tema Değiştir">🌓</button>
+      <button class="icon-btn" onclick="toggleSidebar()" title="Menü">☰</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-badge">DO</span>
+          <span>DevOps Eğitim Rehberi</span>
+        </div>
+        <div class="sidebar-sub">8 Modüllü Kapsamlı Başvuru Dokümanı</div>
+      </div>
+
+      <div class="sidebar-tools">
+        <input type="text" id="tocSearch" class="search-input" placeholder="Konu ara..." oninput="filterTOC()" />
+        <button class="icon-btn" onclick="toggleTheme()" title="Karanlık / Aydınlık Mod">🌓</button>
+        <button class="icon-btn" onclick="window.print()" title="Yazdır / PDF Kaydet">🖨️</button>
+      </div>
+
+      <nav class="toc" id="tocNav">
+        <div class="toc-group">
+          <a class="toc-link" href="#modul-1"><span class="toc-num">01</span> DevOps’a Giriş</a>
+          <ul class="toc-sub">
+            <li><a href="#m1-nedir">DevOps nedir, neden önemlidir?</a></li>
+            <li><a href="#m1-ilkeler">DevOps’un temel ilkeleri (CALMS)</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <a class="toc-link" href="#modul-2"><span class="toc-num">02</span> Üç Yol (The Three Ways)</a>
+          <ul class="toc-sub">
+            <li><a href="#m2-birinci">Birinci Yol: Sistemsel Düşünme</a></li>
+            <li><a href="#m2-ikinci">İkinci Yol: Geri Bildirim Döngüleri</a></li>
+            <li><a href="#m2-ucuncu">Üçüncü Yol: Sürekli Öğrenme</a></li>
+            <li><a href="#m2-kaos">Kaos Mühendisliği</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <a class="toc-link" href="#modul-3"><span class="toc-num">03</span> Temel DevOps Uygulamaları</a>
+          <ul class="toc-sub">
+            <li><a href="#m3-cicd">CI/CD ve Dağıtım Stratejileri</a></li>
+            <li><a href="#m3-sre">Site Reliability Engineering (SRE)</a></li>
+            <li><a href="#m3-devsecops">DevSecOps</a></li>
+            <li><a href="#m3-chatops">ChatOps ve Kanban</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <a class="toc-link" href="#modul-4"><span class="toc-num">04</span> İş ve Teknoloji Çerçeveleri</a>
+          <ul class="toc-sub">
+            <li><a href="#m4-entegrasyon">Agile, Lean ve ITSM Entegrasyonu</a></li>
+            <li><a href="#m4-fonlama">Sürekli Fonlama ve Otonom Yönetim</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <a class="toc-link" href="#modul-5"><span class="toc-num">05</span> Kültür ve Organizasyonel Dönüşüm</a>
+          <ul class="toc-sub">
+            <li><a href="#m5-kultur">DevOps Kültürünü İnşa Etmek</a></li>
+            <li><a href="#m5-olgunluk">Davranışsal Modeller ve Olgunluk</a></li>
+            <li><a href="#m5-tom">Hedef İşletim Modelleri</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <a class="toc-link" href="#modul-6"><span class="toc-num">06</span> Otomasyon ve Araç Zincirleri</a>
+          <ul class="toc-sub">
+            <li><a href="#m6-cicd-mimari">CI/CD Mimarisi ve GitOps</a></li>
+            <li><a href="#m6-bulut-k8s">Bulut, Konteyner ve Kubernetes</a></li>
+            <li><a href="#m6-toolchain">DevOps Toolchain Tasarımı</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <a class="toc-link" href="#modul-7"><span class="toc-num">07</span> Ölçümleme ve Raporlama</a>
+          <ul class="toc-sub">
+            <li><a href="#m7-metrikler">Teknik ve İş Metrikleri (DORA)</a></li>
+            <li><a href="#m7-kpi">Performans Göstergeleri & SPACE</a></li>
+            <li><a href="#m7-iyilestirme">Sürekli İyileştirme Kültürü</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <a class="toc-link" href="#modul-8"><span class="toc-num">08</span> Paylaşım, Liderlik ve Evrim</a>
+          <ul class="toc-sub">
+            <li><a href="#m8-ogrenme">Deneyimsel Öğrenme</a></li>
+            <li><a href="#m8-blameless">Blameless Kültür ve Postmortem</a></li>
+            <li><a href="#m8-liderlik">DevOps Liderliği</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Hero Banner -->
+      <section class="hero">
+        <span class="hero-tag">Kurumsal Eğitim & Referans Dokümanı</span>
+        <h1>Uçtan Uca DevOps Eğitim Rehberi</h1>
+        <p>
+          Kültürden otomasyona, Üç Yol felsefesinden SRE, DevSecOps, Kubernetes, DORA metrikleri ve dönüşüm liderliğine kadar modern yazılım teslimatının tüm boyutlarını kapsayan kapsamlı teknik ve yönetsel kılavuz.
+        </p>
+        <div class="hero-meta">
+          <span class="meta-pill">📚 8 Ana Modül</span>
+          <span class="meta-pill">🧭 Teori + Mimari + Pratik Örnekler</span>
+          <span class="meta-pill">📊 Diyagramlar & Karşılaştırma Tabloları</span>
+          <span class="meta-pill">🖨️ Yazdırmaya / PDF'e Hazır</span>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODÜL 1 -->
+      <!-- ========================================================= -->
+      <section class="module" id="modul-1">
+        <div class="module-header">
+          <span class="module-number">1</span>
+          <div>
+            <h2>DevOps’a Giriş</h2>
+            <div class="module-subtitle">Temel kavramlar, iş değeri ve CALMS ilkeleri</div>
+          </div>
+        </div>
+
+        <h3 id="m1-nedir">1.1 DevOps Nedir, Neden Önemlidir?</h3>
+        <p>
+          <strong>DevOps</strong> (<em>Development + Operations</em>), yalnızca bir araç seti veya departman adı değil; yazılım geliştirme (Dev), BT operasyonları (Ops), kalite güvence (QA) ve güvenlik (Sec) ekiplerini ortak iş hedefleri etrafında birleştiren <strong>kültürel bir hareket, uygulama bütünü ve mühendislik yaklaşımıdır</strong>. Temel amacı, bir fikrin veya iş gereksiniminin güvenli, kararlı ve yüksek kalitede canlı ortama (production) ulaştırılma süresini (<em>Lead Time</em>) kısaltmaktır.
+        </p>
+
+        <div class="callout">
+          <div class="callout-title">💡 "Duvarın İki Yakası" (Wall of Confusion) Problemi</div>
+          <p>
+            Geleneksel BT yapılarında <strong>Geliştirme (Dev)</strong> ekipleri "değişiklik ve yeni özellik" üretme hızıyla ölçülürken, <strong>Operasyon (Ops)</strong> ekipleri "kararlılık ve kesintisiz çalışma (uptime)" ile ölçülür. Bu zıt teşvik mekanizması ekipler arasında görünmez bir duvar örer: Geliştiriciler kodu duvarın ötesine atar, operasyon ekipleri ise canlı sistem bozulmasın diye değişikliğe direnç gösterir. DevOps bu kronik çatışmayı <strong>ortak sorumluluk ("You build it, you run it")</strong> ile çözer.
+          </p>
+        </div>
+
+        <h4>DevOps Neden Kritik Bir İş Gereksinimidir?</h4>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🚀 Pazara Çıkış Hızı (Time-to-Market)</div>
+            <p>Aylar süren büyük sürüm döngüleri yerine günde onlarca küçük, düşük riskli ve geri alınabilir sürüm çıkararak rekabet avantajı sağlar.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🛡️ Yüksek Güvenilirlik ve Kalite</div>
+            <p>Otomatik testler, kod olarak altyapı (IaC) ve sürekli izleme sayesinde üretim ortamı hataları azalır; hata oluşsa bile dakikalar içinde onarılır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🤝 Daha Mutlu ve Verimli Ekipler</div>
+            <p>Manuel, tekrarlayan ve gece yarısı yapılan stresli dağıtımlar (deployment) yerini öngörülebilir, otomatik ve sürdürülebilir çalışma düzenine bırakır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">💰 Maliyet ve Kaynak Optimizasyonu</div>
+            <p>Erken tespit edilen hatalar üretim aşamasındaki hatalara kıyasla 10-100 kat daha ucuzdur; bulut kaynakları talep doğrultusunda dinamik ölçeklenir.</p>
+          </div>
+        </div>
+
+        <h3 id="m1-ilkeler">1.2 DevOps’un Temel İlkeleri: CALMS Çerçevesi</h3>
+        <p>
+          Jez Humble ve Patrick Debois tarafından şekillendirilen <strong>CALMS</strong> modeli, bir organizasyonun DevOps olgunluğunu ve temel dayanaklarını beş ana sütunda özetler:
+        </p>
+
+        <div class="grid-5">
+          <div class="card">
+            <div class="card-title">C — Culture</div>
+            <p><strong>Kültür:</strong> Araçlardan önce insan ve iş birliği gelir. Güven, şeffaflık, psikolojik güvenlik ve ortak hedefler esastır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">A — Automation</div>
+            <p><strong>Otomasyon:</strong> Derleme, test, güvenlik taraması, altyapı kurulumu ve dağıtım süreçleri insan hatasını sıfırlamak için otomatize edilir.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">L — Lean</div>
+            <p><strong>Yalınlık:</strong> Değer üretmeyen israf (bekleme, el değiştirme, aşırı dokümantasyon) elenir; küçük partiler halinde sürekli akış sağlanır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">M — Measurement</div>
+            <p><strong>Ölçümleme:</strong> "Ölçemediğiniz şeyi iyileştiremezsiniz." Dağıtım sıklığı, hata oranı ve iş metrikleri sürekli takip edilir.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">S — Sharing</div>
+            <p><strong>Paylaşım:</strong> Bilgi siloları kırılır; başarılar, başarısızlıklar, öğrenimler ve araçlar tüm organizasyonla açıkça paylaşılır.</p>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <div class="callout-title">⚠️ Yaygın Yanılgı: "DevOps Mühendisi / DevOps Ekibi Kurduk, İş Bitti!"</div>
+          <p>
+            DevOps'u sadece ayrı bir "DevOps departmanı" kurarak Dev ile Ops arasına üçüncü bir silo eklemek şeklinde yorumlamak en sık yapılan anti-pattern'dir. DevOps bir <strong>çalışma biçimidir</strong>; platform veya enabling ekipleri bu kültürü ve araçları kolaylaştırmak için vardır, geliştirme ve operasyon sorumluluğunu tekelleştirmek için değil.
+          </p>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODÜL 2 -->
+      <!-- ========================================================= -->
+      <section class="module" id="modul-2">
+        <div class="module-header">
+          <span class="module-number">2</span>
+          <div>
+            <h2>Üç Yol (The Three Ways)</h2>
+            <div class="module-subtitle">Akış, geri bildirim döngüleri, sürekli öğrenme ve kaos mühendisliği</div>
+          </div>
+        </div>
+
+        <p>
+          Gene Kim'in <em>The Phoenix Project</em> ve <em>The DevOps Handbook</em> eserlerinde tanımladığı <strong>Üç Yol (The Three Ways)</strong>, tüm DevOps pratiklerinin dayandığı sistemsel felsefeyi oluşturur.
+        </p>
+
+        <!-- Inline SVG Diagram: The Three Ways -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 260" width="100%" style="max-width:780px; height:auto;" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+              </marker>
+              <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
+              </marker>
+            </defs>
+            <!-- Boxes -->
+            <rect x="20" y="95" width="150" height="64" rx="12" fill="#1e3a8a" />
+            <text x="95" y="123" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">İş / Müşteri</text>
+            <text x="95" y="143" fill="#bfdbfe" font-size="11" text-anchor="middle">Fikir & Gereksinim</text>
+
+            <rect x="235" y="95" width="150" height="64" rx="12" fill="#2563eb" />
+            <text x="310" y="123" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Geliştirme (Dev)</text>
+            <text x="310" y="143" fill="#dbeafe" font-size="11" text-anchor="middle">Kodlama & Test</text>
+
+            <rect x="450" y="95" width="150" height="64" rx="12" fill="#0ea5e9" />
+            <text x="525" y="123" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Operasyon (Ops)</text>
+            <text x="525" y="143" fill="#e0f2fe" font-size="11" text-anchor="middle">Dağıtım & İzleme</text>
+
+            <rect x="660" y="95" width="140" height="64" rx="12" fill="#7c3aed" />
+            <text x="730" y="123" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Son Kullanıcı</text>
+            <text x="730" y="143" fill="#ede9fe" font-size="11" text-anchor="middle">Değer & Telemetri</text>
+
+            <!-- 1st Way: Left to Right -->
+            <line x1="170" y1="127" x2="228" y2="127" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)" />
+            <line x1="385" y1="127" x2="443" y2="127" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)" />
+            <line x1="600" y1="127" x2="653" y2="127" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)" />
+            <rect x="255" y="18" width="310" height="34" rx="8" fill="#eff6ff" stroke="#2563eb" />
+            <text x="410" y="40" fill="#1d4ed8" font-size="13" font-weight="700" text-anchor="middle">1. YOL: Akış (Soldan Sağa Hızlı Değer Akışı)</text>
+
+            <!-- 2nd Way: Right to Left Feedback -->
+            <path d="M 730 165 C 730 218, 95 218, 95 166" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="7,4" marker-end="url(#arrowGreen)" />
+            <rect x="240" y="198" width="340" height="34" rx="8" fill="#ecfdf5" stroke="#10b981" />
+            <text x="410" y="220" fill="#047857" font-size="13" font-weight="700" text-anchor="middle">2. YOL: Geri Bildirim (Sağdan Sola Hızlı Telemetri)</text>
+
+            <!-- 3rd Way: Continual Learning Loop -->
+            <path d="M 290 90 C 330 58, 490 58, 530 90" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4,4" />
+            <text x="410" y="74" fill="#7c3aed" font-size="12" font-weight="700" text-anchor="middle">3. YOL: Sürekli Deneyleme, Öğrenme & Kaos Mühendisliği ↻</text>
+          </svg>
+          <div class="diagram-caption">Şekil 2.1 — DevOps Üç Yol (The Three Ways) Akış ve Geri Bildirim Modeli</div>
+        </div>
+
+        <h3 id="m2-birinci">2.1 Birinci Yol: Sistemsel Düşünme (Flow / Akış)</h3>
+        <p>
+          Birinci Yol, işin <strong>soldan sağa</strong> (İş Birimi → Geliştirme → Operasyon → Müşteri) akışını hızlandırmaya ve optimize etmeye odaklanır. Burada kritik nokta, tek bir departmanın yerel verimliliğini değil, <strong>tüm sistemin uçtan uca performansını</strong> optimize etmektir.
+        </p>
+        <ul>
+          <li><strong>İşi Görünür Kılmak:</strong> Fiziksel veya dijital Kanban panolarıyla tüm bekleyen, devam eden ve tıkanan işlerin görünür olması.</li>
+          <li><strong>Devam Eden İşi Sınırlandırmak (WIP Limits):</strong> Çoklu görev (multitasking) bağlam değiştirme maliyetini artırır. WIP limitleri ile "başlamayı bırak, bitirmeye başla" prensibi uygulanır.</li>
+          <li><strong>Parti Boyutlarını Küçültmek (Small Batch Sizes):</strong> 6 aylık dev bir sürüm yerine küçük, atomik değişiklikler canlıya alınır. Hata riski dramatik biçimde düşer.</li>
+          <li><strong>El Değiştirmeleri (Handoffs) Azaltmak:</strong> Her ekip transferi bilgi kaybı ve bekleme kuyruğu yaratır. Otomasyon ve çapraz fonksiyonel ekiplerle el değiştirmeler minimize edilir.</li>
+          <li><strong>Kısıtlar Teorisi (Theory of Constraints):</strong> Sistemin hızı en yavaş darboğazı kadardır. Darboğaz (ör. manuel test veya ortam kurulumu) tespit edilip önce orası iyileştirilir.</li>
+        </ul>
+
+        <h3 id="m2-ikinci">2.2 İkinci Yol: Geri Bildirim Döngüleri (Feedback)</h3>
+        <p>
+          İkinci Yol, <strong>sağdan sola</strong> (Müşteri ve Canlı Sistem → Operasyon → Geliştirme → İş Birimi) hızlı, sürekli ve zengin geri bildirim döngüleri kurmayı hedefler. Amaç, problemleri müşteriyi etkilemeden veya etkiler etkilemez saniyeler içinde fark edip kaynağında çözmektir.
+        </p>
+        <ul>
+          <li><strong>Problemleri Oluştuğu Anda Görmek:</strong> Geliştirme, test ve üretim ortamlarından gerçek zamanlı log, metrik ve trace (telemetri) toplamak.</li>
+          <li><strong>"Andon Cord" Yaklaşımı (Toyota Üretim Sistemi):</strong> Pipeline kırıldığında veya kritik hata çıktığında, tüm ekip yeni özellik geliştirmeyi durdurup hatayı derhal düzeltmeye odaklanır (<em>Swarming</em>).</li>
+          <li><strong>Kaliteyi Kaynağa Yaklaştırmak (Shift-Left):</strong> Güvenlik, performans ve birim testlerini dağıtım sonrasına bırakmak yerine geliştiricinin IDE'sine ve ilk commit aşamasına çekmek.</li>
+          <li><strong>İç Müşteri Odaklılık:</strong> Geliştirici, yazdığı kodun operasyon ekibi tarafından nasıl çalıştırılacağını ve izleneceğini (log formatı, health-check endpoint'leri) tasarım aşamasında düşünür.</li>
+        </ul>
+
+        <h3 id="m2-ucuncu">2.3 Üçüncü Yol: Sürekli Öğrenme ve Deneyleme</h3>
+        <p>
+          Üçüncü Yol, günlük işlerin ötesinde organizasyonun <strong>sürekli deney yapan, başarısızlıktan öğrenen ve ustalık geliştiren</strong> yüksek güvene dayalı bir kültür oluşturmasını hedefler.
+        </p>
+        <ul>
+          <li><strong>Günlük İşin İyileştirilmesi, Günlük İşin Kendisinden Önemlidir:</strong> Teknik borçların azaltılması, otomasyon ve iyileştirme çalışmaları için düzenli kapasite (%15–%20 zaman veya özel sprint/kaizen günleri) ayrılır.</li>
+          <li><strong>Yerel Keşifleri Küresel Bilgiye Dönüştürmek:</strong> Bir ekibin çözdüğü bir mimari sorun veya yazdığı yeniden kullanılabilir bir Terraform modülü, merkezi iç kataloglarda tüm organizasyonun kullanımına sunulur.</li>
+          <li><strong>Risk Alma ve Hipotez Odaklı Geliştirme:</strong> A/B testleri ve feature flag'ler ile iş varsayımları canlı verilerle doğrulanır.</li>
+        </ul>
+
+        <h3 id="m2-kaos">2.4 Kaos Mühendisliği (Chaos Engineering) ve Öğrenen Organizasyonlar</h3>
+        <p>
+          <strong>Kaos Mühendisliği</strong>, dağıtık sistemlerin beklenmedik ve çalkantılı üretim koşullarına (sunucu çökmesi, ağ gecikmesi, bölge kesintisi, bağımlı servis hatası) dayanıklılığına olan güveni artırmak için sistem üzerinde <strong>kontrollü deneyler</strong> yapma disiplinidir.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🧪 Kaos Mühendisliğinin 4 Temel Adımı</div>
+            <ul>
+              <li><strong>1. Kararlı Durumu Tanımla (Steady State):</strong> Sistemin normal davranışını ölçülebilir iş/teknik metriklerle (ör. saniyede sipariş sayısı, P99 gecikme) belirle.</li>
+              <li><strong>2. Hipotez Kur:</strong> "X servisinin 1 pod'u veya bir Availability Zone çöktüğünde kararlı durum bozulmayacaktır."</li>
+              <li><strong>3. Gerçek Dünya Olaylarını Enjekte Et:</strong> CPU yükü, paket kaybı, yüksek latency veya disk doluluğu simüle et.</li>
+              <li><strong>4. Etki Alanını Sınırla (Blast Radius):</strong> Deneyi küçük bir trafik yüzdesinde başlat, anında durdurma (kill-switch) mekanizması bulundur ve zayıflıkları kalıcı olarak gider.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">🛠️ Yaygın Kaos Araçları & Pratikler</div>
+            <ul>
+              <li><strong>Netflix Chaos Monkey / Simian Army:</strong> Üretimde rastgele sanal makineleri sonlandırarak dayanıklılığı test etme öncüsü.</li>
+              <li><strong>LitmusChaos & Chaos Mesh:</strong> Kubernetes-native kaos deneyleri için CNCF projeleri.</li>
+              <li><strong>AWS Fault Injection Service (FIS) & Gremlin:</strong> Kurumsal düzeyde kontrollü hata enjeksiyon platformları.</li>
+              <li><strong>GameDays (Oyun Günleri):</strong> Ekiplerin gerçekçi arıza senaryolarını önceden planlanmış zaman dilimlerinde simüle edip olay müdahale kaslarını güçlendirdiği tatbikatlar.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODÜL 3 -->
+      <!-- ========================================================= -->
+      <section class="module" id="modul-3">
+        <div class="module-header">
+          <span class="module-number">3</span>
+          <div>
+            <h2>Temel DevOps Uygulamaları</h2>
+            <div class="module-subtitle">CI/CD, Site Reliability Engineering (SRE), DevSecOps, ChatOps ve Kanban</div>
+          </div>
+        </div>
+
+        <h3 id="m3-cicd">3.1 CI/CD (Sürekli Entegrasyon, Teslimat ve Dağıtım)</h3>
+        <p>
+          CI/CD, kodun yazılmasından canlı ortama ulaşmasına kadar olan yaşam döngüsünü standartlaştıran ve otomatize eden mühendislik omurgasıdır.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kavram</th>
+                <th>Açıklama</th>
+                <th>Üretime (Prod) Geçiş</th>
+                <th>Temel Fayda</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Continuous Integration (CI)</strong></td>
+                <td>Geliştiricilerin kodlarını günde en az bir kez ana dala (<code>main</code>) birleştirmesi, her birleştirmede otomatik derleme (build) ve birim/entegrasyon testlerinin çalışması.</td>
+                <td>Henüz yok (Artifact üretilir)</td>
+                <td>"Merge hell" ve entegrasyon hatalarını erken aşamada yok eder.</td>
+              </tr>
+              <tr>
+                <td><strong>Continuous Delivery (CD)</strong></td>
+                <td>CI aşamasını geçen her kodun otomatik olarak staging/pre-prod ortamlarına dağıtılıp kabul ve güvenlik testlerinden geçerek <strong>her an canlıya alınabilir</strong> durumda tutulması.</td>
+                <td>Manuel iş onayı (Tek tıkla dağıtım)</td>
+                <td>Dağıtım riskini düşürür; sürüm zamanlamasını iş biriminin kararına bırakır.</td>
+              </tr>
+              <tr>
+                <td><strong>Continuous Deployment</strong></td>
+                <td>Otomatik test ve güvenlik kapılarından başarıyla geçen her değişikliğin hiçbir insan müdahalesi olmadan doğrudan canlı ortama aktarılması.</td>
+                <td>Tamamen otomatik</td>
+                <td>En yüksek teslimat hızı ve en hızlı müşteri geri bildirimi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Modern Dağıtım (Deployment) Stratejileri</h4>
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-title">Rolling Update</div>
+            <p>Eski sürümlü pod/sunucular kademeli olarak yenileriyle değiştirilir. Ek kaynak maliyeti düşüktür, rollback orta hızdadır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Blue-Green</div>
+            <p>Mevcut (Blue) ve yeni (Green) iki özdeş ortam paralel çalışır. Test bitince trafik tek hamlede Green'e yönlendirilir. Anında rollback sağlar.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Canary Release</div>
+            <p>Yeni sürüm önce kullanıcıların %1–%5'ine açılır. Hata/gecikme metrikleri sağlıklıysa trafik kademeli olarak %100'e çıkarılır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Feature Flags</div>
+            <p>Dağıtım (deploy) ile yayınlamayı (release) birbirinden ayırır. Kod canlıya gider ancak özellik dinamik bayraklarla hedef kitleye açılır.</p>
+          </div>
+        </div>
+
+        <h3 id="m3-sre">3.2 Site Reliability Engineering (SRE)</h3>
+        <p>
+          Google tarafından ortaya atılan SRE, operasyonel problemlere bir <strong>yazılım mühendisliği problemi</strong> olarak yaklaşır. Ünlü ifadeyle: <code>class SRE implements DevOps</code>. SRE, hız ile güvenilirlik arasındaki dengeyi duygularla değil matematiksel hedeflerle yönetir.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">📏 SLI (Service Level Indicator)</div>
+            <p>Hizmet kalitesini ölçen somut nicel metriktir. Örn: Başarılı HTTP istek oranı (%99.95) veya P95 yanıt süresi (&lt;250 ms).</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🎯 SLO (Service Level Objective)</div>
+            <p>SLI için belirlenen iç hedef değer ve zaman penceresidir. Örn: "30 günlük pencerede isteklerin %99.9'u başarılı olmalıdır."</p>
+          </div>
+          <div class="card">
+            <div class="card-title">📜 SLA (Service Level Agreement)</div>
+            <p>Müşteriyle yapılan hukuki/ticari sözleşmedir. İhlal edildiğinde cezai yaptırım veya hizmet kredisi doğar (genellikle SLO'dan daha gevşektir).</p>
+          </div>
+        </div>
+
+        <div class="callout success">
+          <div class="callout-title">🧮 Hata Bütçesi (Error Budget) ve Angarya İş (Toil)</div>
+          <p>
+            <strong>Error Budget = 100% − SLO</strong>. Örneğin %99.9 erişilebilirlik SLO'su, 30 günde yaklaşık <strong>43.2 dakika</strong> kabul edilebilir kesinti bütçesi tanır. Bütçe dolmamışsa ekipler yeni özellik ve deneyleri hızla canlıya alabilir; bütçe tükendiğinde yeni özellik dağıtımları durdurulur ve tüm odak güvenilirlik iyileştirmelerine kaydırılır.
+          </p>
+          <p>
+            <strong>Toil (Angarya):</strong> Manuel, tekrarlayıcı, otomatize edilebilir, taktiksel ve uzun vadeli kalıcı değer üretmeyen operasyonel işlerdir. SRE kuralı gereği mühendislerin zamanının <strong>en fazla %50'si</strong> operasyon/toil işlerine, en az %50'si ise kalıcı otomasyon ve mühendislik çalışmalarına ayrılır.
+          </p>
+        </div>
+
+        <h3 id="m3-devsecops">3.3 DevSecOps (Güvenliği Sola Kaydırmak)</h3>
+        <p>
+          <strong>DevSecOps</strong>, güvenliği proje sonundaki bir denetim kapısı (bottleneck) olmaktan çıkarıp yazılım geliştirme yaşam döngüsünün (SDLC) her adımına entegre eder. "Güvenlik herkesin sorumluluğudur."
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Güvenlik Katmanı</th>
+                <th>Ne Yapar?</th>
+                <th>Pipeline Aşaması</th>
+                <th>Örnek Araçlar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Secret Scanning</strong></td>
+                <td>Kodda unutulan API anahtarları, şifre ve token'ları commit öncesi yakalar.</td>
+                <td>Pre-commit / CI</td>
+                <td>Gitleaks, TruffleHog, GitHub Secret Scanning</td>
+              </tr>
+              <tr>
+                <td><strong>SAST</strong> (Static Analysis)</td>
+                <td>Kaynak kodu çalıştırmadan güvenlik açıklarını (SQLi, XSS vb.) analiz eder.</td>
+                <td>CI (Build)</td>
+                <td>SonarQube, Semgrep, Checkmarx</td>
+              </tr>
+              <tr>
+                <td><strong>SCA</strong> (Software Composition)</td>
+                <td>Üçüncü parti açık kaynak kütüphanelerdeki bilinen CVE zafiyetlerini ve lisansları tarar.</td>
+                <td>CI (Build)</td>
+                <td>Snyk, Trivy, OWASP Dependency-Check</td>
+              </tr>
+              <tr>
+                <td><strong>IaC & Container Scan</strong></td>
+                <td>Terraform/Kubernetes manifestlerindeki yanlış yapılandırmaları ve Docker imaj zafiyetlerini bulur.</td>
+                <td>CI / Registry</td>
+                <td>Trivy, Checkov, tfsec, Kyverno, OPA</td>
+              </tr>
+              <tr>
+                <td><strong>DAST</strong> (Dynamic Analysis)</td>
+                <td>Çalışan uygulamaya dışarıdan saldırı simülasyonu yaparak çalışma zamanı açıklarını test eder.</td>
+                <td>Staging / Pre-Prod</td>
+                <td>OWASP ZAP, Burp Suite, Nuclei</td>
+              </tr>
+              <tr>
+                <td><strong>Runtime & Secret Mgmt</strong></td>
+                <td>Canlı ortamda anormal davranışları tespit eder, gizli bilgileri dinamik yönetir.</td>
+                <td>Production</td>
+                <td>Falco, HashiCorp Vault, AWS Secrets Manager</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="m3-chatops">3.4 ChatOps ve Kanban</h3>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">💬 ChatOps (Sohbet Tabanlı Operasyonlar)</div>
+            <p>
+              Ekiplerin zaten kullandığı sohbet platformlarının (Slack, Microsoft Teams, Mattermost) botlar ve webhook'lar aracılığıyla CI/CD, izleme ve olay yönetimi sistemlerine bağlanmasıdır.
+            </p>
+            <ul style="margin-top:10px;">
+              <li><code>/deploy payment-api prod v2.4.1</code> gibi komutlarla şeffaf dağıtım.</li>
+              <li>Olay (incident) anında tüm uyarı, grafik ve müdahale adımlarının tek bir kanalda toplanarak otomatik <strong>denetim izi (audit trail)</strong> oluşturması.</li>
+              <li>Yeni ekip üyelerinin operasyonel komutları izleyerek hızla öğrenmesi.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">📋 Kanban ile Akış Yönetimi</div>
+            <p>
+              Kanban, özellikle kesintili ve değişken iş yüküne sahip operasyon, SRE ve platform ekipleri için ideal görsel akış yönetim yöntemidir.
+            </p>
+            <ul style="margin-top:10px;">
+              <li><strong>Görselleştirme:</strong> Backlog → Ready → In Progress → Review → Deployed.</li>
+              <li><strong>WIP Limitleri:</strong> Her sütunda aynı anda yapılabilecek maksimum iş sayısı kısıtlanır.</li>
+              <li><strong>Akış Metrikleri:</strong> Lead Time (talep→teslim) ve Cycle Time (başlangıç→teslim) ölçülerek darboğazlar netleştirilir.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODÜL 4 -->
+      <!-- ========================================================= -->
+      <section class="module" id="modul-4">
+        <div class="module-header">
+          <span class="module-number">4</span>
+          <div>
+            <h2>İş ve Teknoloji Çerçeveleri</h2>
+            <div class="module-subtitle">Agile, Lean, ITSM entegrasyonu, sürekli fonlama ve otonom yönetim</div>
+          </div>
+        </div>
+
+        <h3 id="m4-entegrasyon">4.1 Agile, Lean ve ITSM ile Entegrasyon</h3>
+        <p>
+          DevOps tek başına bir boşlukta var olmaz; mevcut iş ve BT yönetim çerçeveleriyle birbirini tamamlayan bir ekosistem oluşturur. Agile "doğru ürünü iteratif olarak geliştirmeyi", Lean "israfı yok etmeyi", ITSM/ITIL 4 ise "hizmet yönetişimi ve değer eş-yaratımını" destekler.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Çerçeve</th>
+                <th>Ana Odak</th>
+                <th>DevOps ile Sinerji Noktası</th>
+                <th>Geleneksel Çatışma & Modern Çözüm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Agile (Scrum / XP)</strong></td>
+                <td>Müşteri iş birliği, kısa iterasyonlar, değişime hızlı adaptasyon.</td>
+                <td>Sprint sonunda üretilen "Potentially Shippable Increment", DevOps CI/CD boru hattıyla anında canlıya alınır.</td>
+                <td><em>Çatışma:</em> Agile sadece Dev'de kalırsa Ops darboğaz olur.<br><em>Çözüm:</em> "Definition of Done" canlıya alım ve izlemeyi kapsar.</td>
+              </tr>
+              <tr>
+                <td><strong>Lean (Yalın)</strong></td>
+                <td>Değer akışı (Value Stream), israfın (Muda) elenmesi, sürekli akış.</td>
+                <td>Üç Yol'un doğrudan temelidir. Bekleme süreleri, manuel onaylar ve aşırı WIP elenir.</td>
+                <td><em>Çatışma:</em> Lokal verimlilik (%100 kaynak doluluğu) kuyrukları uzatır.<br><em>Çözüm:</em> Akış verimliliğine odaklanmak.</td>
+              </tr>
+              <tr>
+                <td><strong>ITSM / ITIL 4</strong></td>
+                <td>Hizmet yaşam döngüsü, olay, problem ve değişiklik yönetimi, uyumluluk.</td>
+                <td>ITIL 4'ün "Optimize et ve otomatize et", "Değer odaklı ol" ilkeleri DevOps ile birebir örtüşür.</td>
+                <td><em>Çatışma:</em> Haftalık manuel CAB (Change Advisory Board) toplantıları hızı öldürür.<br><em>Çözüm:</em> Otomatik test ve politika kontrolleriyle <strong>Standart / Önceden Onaylı Değişiklikler</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout purple">
+          <div class="callout-title">🔍 Yazılım Dünyasında Lean'in 7 İsrafı (Poppendieck)</div>
+          <p>
+            1) <strong>Yarım Kalmış İş</strong> (canlıya alınmamış kod/branch'ler), 2) <strong>Ekstra Özellikler</strong> (müşterinin kullanmadığı kod), 3) <strong>Yeniden Öğrenme</strong> (dokümante edilmemiş/paylaşılmamış bilgi), 4) <strong>El Değiştirmeler</strong> (ekipler arası ticket kuyrukları), 5) <strong>Gecikmeler</strong> (onay ve ortam bekleme), 6) <strong>Görev Değiştirme</strong> (aynı anda 4 projede çalışma), 7) <strong>Hatalar (Defects)</strong> (geç yakalanan bug'lar).
+          </p>
+        </div>
+
+        <h3 id="m4-fonlama">4.2 Sürekli Fonlama ve Otonom Yönetim Yaklaşımları</h3>
+        <p>
+          Teknik olarak günde 50 kez dağıtım yapabilen bir organizasyon, bütçesini hâlâ yıllık sabit "proje" kalemleriyle yönetiyorsa iş çevikliğini (Business Agility) yakalayamaz. Bu nedenle modern kurumlar <strong>Projeden Ürüne (Project-to-Product)</strong> modeline geçmektedir.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">📊 Proje Odaklı (Geleneksel) Fonlama</div>
+            <ul>
+              <li>Yıllık sabit bütçe ve başlangıç/bitiş tarihli geçici projeler.</li>
+              <li>Ekipler proje bitince dağılır, kurumsal hafıza ve sahiplik kaybolur.</li>
+              <li>Başarı ölçütü: "Bütçede ve zamanında bitti mi?" (Çıktı odaklı).</li>
+              <li>Değişen pazar koşullarına göre bütçe kaydırmak aylar sürer.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">🔄 Ürün Odaklı Sürekli Fonlama (DevOps)</div>
+            <ul>
+              <li>Kalıcı, çapraz fonksiyonel ürün ekiplerine (Value Streams) çeyreklik/sürekli fonlama.</li>
+              <li>"İnsanları işe değil, işi kalıcı ekiplere getirme" prensibi.</li>
+              <li>Başarı ölçütü: "Müşteri ve iş sonucu (Outcome) üretti mi?"</li>
+              <li>Ölçülen iş değerine göre fonlama dinamik olarak artırılır veya sonlandırılır (Beyond Budgeting).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4>Otonom Yönetim ve Korkuluklar (Guardrails)</h4>
+        <p>
+          Otonomi "herkesin kafasına göre davranması" (anarşi) değildir. Modern DevOps yönetişimi, katı bürokratik kapılar (gates) yerine <strong>otomatik korkuluklar (guardrails)</strong> kullanır:
+        </p>
+        <ul>
+          <li><strong>Policy as Code (Kod Olarak Politika):</strong> Güvenlik, maliyet (FinOps) ve uyumluluk kuralları OPA (Open Policy Agent) veya bulut politikalarıyla otomatik denetlenir.</li>
+          <li><strong>Altın Yollar (Golden Paths):</strong> Ekiplerin güvenlik ve standartlarla uğraşmadan hızlıca servis ayağa kaldırabileceği önceden onaylı şablonlar sunulur.</li>
+          <li><strong>Hizalanmış Otonomi (Aligned Autonomy):</strong> Liderlik <em>"Ne ve Neden?"</em> (stratejik hedef) sorusunu netleştirir; otonom ekipler <em>"Nasıl?"</em> sorusunu kendi teknik kararlarıyla çözer.</li>
+        </ul>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODÜL 5 -->
+      <!-- ========================================================= -->
+      <section class="module" id="modul-5">
+        <div class="module-header">
+          <span class="module-number">5</span>
+          <div>
+            <h2>Kültür ve Organizasyonel Dönüşüm</h2>
+            <div class="module-subtitle">Kültür inşası, Westrum modeli, olgunluk düzeyleri ve Team Topologies</div>
+          </div>
+        </div>
+
+        <h3 id="m5-kultur">5.1 DevOps Kültürünü İnşa Etmek</h3>
+        <p>
+          Peter Drucker'a atfedilen <em>"Kültür, stratejiyi kahvaltıda yer"</em> sözü DevOps dönüşümlerinde birebir geçerlidir. En pahalı bulut ve CI/CD araçları bile güvensiz ve silolaşmış bir kültürde beklenen faydayı üretmez.
+        </p>
+        <ul>
+          <li><strong>Psikolojik Güvenlik (Amy Edmondson):</strong> Ekip üyelerinin alay edilme, cezalandırılma veya suçlanma korkusu olmadan soru sorabilmesi, hata bildirebilmesi ve fikir paylaşabilmesi.</li>
+          <li><strong>Ortak Hedefler ve Teşvikler:</strong> Geliştirme ve operasyon ekiplerinin çelişen KPI'lar yerine ortak ürün başarısı, kullanıcı deneyimi ve SLO hedefleriyle değerlendirilmesi.</li>
+          <li><strong>Conway Yasası ve Ters Conway Manevrası:</strong> Melvin Conway'e göre <em>"Sistem tasarlayan organizasyonlar, kendi iletişim yapılarını kopyalayan tasarımlar üretirler."</em> Mikroservis ve yüksek akışlı bir mimari istiyorsanız, organizasyon yapınızı da buna uygun bağımsız, çapraz fonksiyonel ekiplere göre yeniden tasarlamalısınız (Inverse Conway Maneuver).</li>
+        </ul>
+
+        <h3 id="m5-olgunluk">5.2 Davranışsal Modeller ve Olgunluk Düzeyleri</h3>
+        <p>
+          Sosyolog <strong>Ron Westrum</strong>'un organizasyonel kültür tipolojisi, DORA araştırmaları tarafından yazılım teslimat performansının en güçlü öngörücülerinden biri olarak doğrulanmıştır:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Özellik</th>
+                <th><span class="badge badge-red">Patolojik (Güç Odaklı)</span></th>
+                <th><span class="badge badge-amber">Bürokratik (Kural Odaklı)</span></th>
+                <th><span class="badge badge-green">Üretken / Generative (Performans Odaklı)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>İş Birliği</strong></td>
+                <td>Düşük; korku ve tehdit hakimdir.</td>
+                <td>Mütevazı; departman sınırları keskindir.</td>
+                <td>Yüksek; ekipler arası aktif yardımlaşma vardır.</td>
+              </tr>
+              <tr>
+                <td><strong>Kötü Haber Getiren (Elçi)</strong></td>
+                <td>Cezalandırılır ("Elçiye zeval vardır").</td>
+                <td>Görmezden gelinir veya prosedüre takılır.</td>
+                <td>Eğitilir ve ödüllendirilir; erken uyarı değerlidir.</td>
+              </tr>
+              <tr>
+                <td><strong>Sorumluluk</strong></td>
+                <td>Kaçınılır; başkasına atılır.</td>
+                <td>Dar tanımlıdır ("Benim işim değil").</td>
+                <td>Paylaşılır ("Hepimizin sistemi").</td>
+              </tr>
+              <tr>
+                <td><strong>Başarısızlık Sonucu</strong></td>
+                <td>Günah keçisi aranır.</td>
+                <td>Adalet/kural ihlali soruşturması açılır.</td>
+                <td>Sistemsel öğrenme ve iyileştirme başlatılır.</td>
+              </tr>
+              <tr>
+                <td><strong>Yenilikçilik</strong></td>
+                <td>Ezilir.</td>
+                <td>Sorun kaynağı olarak görülür.</td>
+                <td>Teşvik edilir ve uygulanır.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>DevOps Olgunluk Düzeyleri (5 Aşama)</h4>
+        <ol>
+          <li><strong>Seviye 1 — Başlangıç (Initial / Ad-hoc):</strong> Manuel derleme ve dağıtımlar, katı Dev-Ops siloları, kahramanlık kültürü, izleme eksikliği.</li>
+          <li><strong>Seviye 2 — Yönetilen (Managed):</strong> Temel versiyon kontrolü (Git), kısmi CI otomasyonu, ortamlar arası tutarsızlıklar hâlâ mevcut.</li>
+          <li><strong>Seviye 3 — Tanımlı (Defined):</strong> Standartlaştırılmış CI/CD boru hatları, otomatik testler, IaC başlangıcı, merkezi loglama ve temel metrikler.</li>
+          <li><strong>Seviye 4 — Ölçülen (Measured):</strong> DORA metrikleri ve SLO'lar aktif takip edilir, DevSecOps entegredir, blameless postmortem kültürü yerleşmiştir.</li>
+          <li><strong>Seviye 5 — Optimize (Optimizing):</strong> Tam self-servis Internal Developer Platform (IDP), sürekli dağıtım, kaos mühendisliği, veri odaklı otonom ürün ekipleri.</li>
+        </ol>
+
+        <h3 id="m5-tom">5.3 Hedef İşletim Modelleri (Team Topologies)</h3>
+        <p>
+          Matthew Skelton ve Manuel Pais'in <strong>Team Topologies</strong> yaklaşımı, bilişsel yükü (<em>cognitive load</em>) yönetilebilir tutarak hızlı akış sağlayan <strong>4 temel ekip tipini</strong> ve <strong>3 etkileşim modunu</strong> tanımlar:
+        </p>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-title">🌊 Stream-Aligned Team</div>
+            <p>Doğrudan bir iş akışına veya ürüne hizalanmış, uçtan uca değer üreten ana otonom ekiplerdir. Organizasyonun çoğunluğunu oluştururlar.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🏗️ Platform Team</div>
+            <p>Stream-aligned ekiplerin bilişsel yükünü azaltmak için self-servis iç platform (CI/CD, K8s, gözlemlenebilirlik) sunar. Platformu bir <strong>iç ürün</strong> gibi yönetir.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🧭 Enabling Team</div>
+            <p>Uzmanlardan oluşur (ör. SRE, DevSecOps koçları); diğer ekiplerin yetkinlik boşluklarını kapatıp yeni teknolojileri benimsemesine geçici olarak rehberlik eder.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">⚙️ Complicated-Subsystem</div>
+            <p>Derin matematik, yapay zekâ motoru veya özel donanım gibi yüksek uzmanlık gerektiren karmaşık alt sistemlere odaklanır.</p>
+          </div>
+        </div>
+        <p>
+          <strong>Üç Etkileşim Modu:</strong> <em>Collaboration</em> (keşif aşamasında yakın ortak çalışma), <em>X-as-a-Service</em> (net API/self-servis tüketimi, minimum sürtünme) ve <em>Facilitating</em> (koçluk ve engel kaldırma).
+        </p>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODÜL 6 -->
+      <!-- ========================================================= -->
+      <section class="module" id="modul-6">
+        <div class="module-header">
+          <span class="module-number">6</span>
+          <div>
+            <h2>Otomasyon ve Araç Zincirleri</h2>
+            <div class="module-subtitle">CI/CD mimarisi, bulut, konteyner, Kubernetes, GitOps ve toolchain tasarımı</div>
+          </div>
+        </div>
+
+        <h3 id="m6-cicd-mimari">6.1 CI/CD Mimarisi ve GitOps</h3>
+        <p>
+          Modern bir CI/CD mimarisi; kod deposu (Git), otomasyon motoru, güvenlik tarayıcıları, artifact/konteyner kayıt defteri (registry) ve deklaratif dağıtım katmanının kesintisiz entegrasyonundan oluşur.
+        </p>
+
+        <!-- Inline SVG Diagram: CI/CD + GitOps Pipeline -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 860 155" width="100%" style="max-width:820px; height:auto;" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+              </marker>
+            </defs>
+            <!-- Steps -->
+            <g font-family="sans-serif" text-anchor="middle">
+              <rect x="10" y="38" width="105" height="68" rx="10" fill="#1e293b" />
+              <text x="62" y="66" fill="#fff" font-size="12" font-weight="700">1. Git Push</text>
+              <text x="62" y="85" fill="#94a3b8" font-size="10">PR & Review</text>
+
+              <line x1="115" y1="72" x2="138" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" />
+
+              <rect x="145" y="38" width="115" height="68" rx="10" fill="#2563eb" />
+              <text x="202" y="66" fill="#fff" font-size="12" font-weight="700">2. Build & Test</text>
+              <text x="202" y="85" fill="#dbeafe" font-size="10">Unit / Lint / Build</text>
+
+              <line x1="260" y1="72" x2="283" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" />
+
+              <rect x="290" y="38" width="120" height="68" rx="10" fill="#7c3aed" />
+              <text x="350" y="66" fill="#fff" font-size="12" font-weight="700">3. DevSecOps</text>
+              <text x="350" y="85" fill="#ede9fe" font-size="10">SAST / SCA / Trivy</text>
+
+              <line x1="410" y1="72" x2="433" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" />
+
+              <rect x="440" y="38" width="115" height="68" rx="10" fill="#0ea5e9" />
+              <text x="497" y="66" fill="#fff" font-size="12" font-weight="700">4. Registry</text>
+              <text x="497" y="85" fill="#e0f2fe" font-size="10">Signed OCI Image</text>
+
+              <line x1="555" y1="72" x2="578" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" />
+
+              <rect x="585" y="38" width="125" height="68" rx="10" fill="#10b981" />
+              <text x="647" y="66" fill="#fff" font-size="12" font-weight="700">5. GitOps CD</text>
+              <text x="647" y="85" fill="#d1fae5" font-size="10">ArgoCD → K8s</text>
+
+              <line x1="710" y1="72" x2="733" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arr)" />
+
+              <rect x="740" y="38" width="110" height="68" rx="10" fill="#f59e0b" />
+              <text x="795" y="66" fill="#fff" font-size="12" font-weight="700">6. Observe</text>
+              <text x="795" y="85" fill="#fef3c7" font-size="10">Metrics/Logs/Alert</text>
+            </g>
+            <text x="430" y="136" fill="#64748b" font-size="11" text-anchor="middle">← Hata durumunda anında geri bildirim ve otomatik rollback mekanizması →</text>
+          </svg>
+          <div class="diagram-caption">Şekil 6.1 — Uçtan Uca Güvenli CI/CD ve GitOps Boru Hattı Mimarisi</div>
+        </div>
+
+        <details>
+          <summary>Örnek Deklaratif CI/CD Pipeline Yapılandırması (GitHub Actions YAML)</summary>
+          <pre><code>name: Build, Scan and Push to GitOps
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  ci-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu Çek (Checkout)
+        uses: actions/checkout@v4
+
+      - name: Birim Testleri & Kod Analizi (CI)
+        run: |
+          npm ci
+          npm test -- --coverage
+
+      - name: Docker İmajını Derle
+        run: docker build -t ghcr.io/org/app:${{ github.sha }} .
+
+      - name: Zafiyet Taraması (DevSecOps - Trivy)
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ghcr.io/org/app:${{ github.sha }}
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
+
+      - name: İmajı Registry'ye Gönder
+        run: docker push ghcr.io/org/app:${{ github.sha }}
+
+      - name: GitOps Manifest Deposunu Güncelle (ArgoCD Senkronizasyonu)
+        run: |
+          # Helm values.yaml veya Kustomize imaj etiketini güncelle ve commit et
+          echo "Image tag updated to ${{ github.sha }}"</code></pre>
+        </details>
+
+        <h3 id="m6-bulut-k8s">6.2 Bulut, Konteyner ve Kubernetes</h3>
+        <p>
+          Bulut bilişim (AWS, GCP, Azure), elastik altyapıyı API çağrılarıyla saniyeler içinde erişilebilir kılarken; konteynerler ve Kubernetes bu altyapı üzerinde uygulamaların taşınabilir, izole ve kendi kendini iyileştiren (self-healing) bir yapıda çalışmasını sağlar.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">📦 Konteynerizasyon (Docker / OCI)</div>
+            <p>Uygulamayı tüm kütüphane ve bağımlılıklarıyla tek bir değiştirilemez (immutable) pakete alır. "Benim makinemde çalışıyordu" sorununu tarihe gömer.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">☸️ Kubernetes (Orkestrasyon)</div>
+            <p>Konteynerlerin otomatik zamanlama (scheduling), ölçekleme (HPA/VPA), servis keşfi, yük dengeleme ve kesintisiz güncelleme süreçlerini deklaratif olarak yönetir.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🏗️ Infrastructure as Code (IaC)</div>
+            <p>Sunucu, ağ, veritabanı ve Kubernetes kümelerinin Terraform, OpenTofu veya Pulumi gibi araçlarla kod olarak tanımlanıp versiyonlanmasıdır.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">🔄 GitOps Prensipleri (OpenGitOps)</div>
+          <p>
+            <strong>1) Deklaratif:</strong> Sistemin istenen durumu (desired state) YAML/HCL olarak tanımlanır.
+            <strong>2) Versiyonlanmış ve Değiştirilemez:</strong> Tek doğruluk kaynağı (Single Source of Truth) Git deposudur.
+            <strong>3) Otomatik Çekilen (Pulled):</strong> ArgoCD veya Flux gibi ajanlar Git'teki değişiklikleri küme içine otomatik çeker (Push tabanlı güvenli olmayan CI erişimine gerek kalmaz).
+            <strong>4) Sürekli Uzlaştırılan (Continuously Reconciled):</strong> Canlı ortamda manuel bir sapma (configuration drift) olursa ajan sistemi otomatik olarak Git'teki duruma geri döndürür.
+          </p>
+        </div>
+
+        <h3 id="m6-toolchain">6.3 DevOps Toolchain Tasarımı</h3>
+        <p>
+          Doğru araç zinciri (toolchain) tasarlanırken popülerlik yerine <strong>mevcut iş akışıyla entegrasyon, açık standartlar, bakım maliyeti ve ekip yetkinliği</strong> kriter alınmalıdır. Araç enflasyonu (tool sprawl) bilişsel yükü artırır.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Yaşam Döngüsü Aşaması</th>
+                <th>Temel Görev</th>
+                <th>Yaygın Endüstri Araçları</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Plan & Track</strong></td>
+                <td>Backlog, Kanban, sprint ve değer akışı takibi</td>
+                <td>Jira, Linear, Azure Boards, GitLab Issues</td>
+              </tr>
+              <tr>
+                <td><strong>Source Control (SCM)</strong></td>
+                <td>Kod versiyonlama, code review, branch politikaları</td>
+                <td>Git, GitHub, GitLab, Bitbucket</td>
+              </tr>
+              <tr>
+                <td><strong>CI / Otomasyon</strong></td>
+                <td>Otomatik derleme, test ve paketleme</td>
+                <td>GitHub Actions, GitLab CI, Jenkins, Tekton</td>
+              </tr>
+              <tr>
+                <td><strong>Artifact & Registry</strong></td>
+                <td>İmaj, paket ve kütüphane depolama</td>
+                <td>Harbor, JFrog Artifactory, Nexus, AWS ECR, GAR</td>
+              </tr>
+              <tr>
+                <td><strong>IaC & Config Mgmt</strong></td>
+                <td>Altyapı provizyonu ve konfigürasyon yönetimi</td>
+                <td>Terraform, OpenTofu, Pulumi, Ansible, Crossplane</td>
+              </tr>
+              <tr>
+                <td><strong>CD & GitOps</strong></td>
+                <td>Sürekli dağıtım ve kademeli yayınlama</td>
+                <td>ArgoCD, Flux CD, Argo Rollouts, Spinnaker</td>
+              </tr>
+              <tr>
+                <td><strong>Observability</strong></td>
+                <td>Metrik, log, trace ve alarm yönetimi</td>
+                <td>Prometheus, Grafana, OpenTelemetry, Loki, Jaeger, Datadog</td>
+              </tr>
+              <tr>
+                <td><strong>Internal Developer Platform</strong></td>
+                <td>Self-servis geliştirici portalı ve şablonlar</td>
+                <td>Backstage (Spotify), Port, Humanitec</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODÜL 7 -->
+      <!-- ========================================================= -->
+      <section class="module" id="modul-7">
+        <div class="module-header">
+          <span class="module-number">7</span>
+          <div>
+            <h2>Ölçümleme ve Raporlama</h2>
+            <div class="module-subtitle">DORA metrikleri, iş metrikleri, SPACE çerçevesi ve sürekli iyileştirme</div>
+          </div>
+        </div>
+
+        <h3 id="m7-metrikler">7.1 Teknik ve İş Metrikleri: DORA (Four Key Metrics)</h3>
+        <p>
+          Google Cloud <strong>DORA</strong> (DevOps Research and Assessment) ekibinin yıllar süren ampirik araştırmaları, yazılım teslimat performansını en doğru ölçen 4 temel metriği ortaya koymuştur. Bu metrikler <strong>Hız (Throughput)</strong> ve <strong>İstikrar (Stability)</strong> arasında denge kurar; yüksek performanslı ekiplerin ikisinde birden başarılı olduğunu kanıtlar.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>DORA Metriği</th>
+                <th>Kategori</th>
+                <th>Tanım</th>
+                <th>Elit Performans</th>
+                <th>Düşük Performans</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Deployment Frequency</strong><br>(Dağıtım Sıklığı)</td>
+                <td><span class="badge badge-blue">Hız</span></td>
+                <td>Organizasyonun canlı ortama ne sıklıkla başarılı sürüm çıktığı.</td>
+                <td>Talep üzerine (Günde birden fazla)</td>
+                <td>6 ayda bir veya daha seyrek</td>
+              </tr>
+              <tr>
+                <td><strong>2. Lead Time for Changes</strong><br>(Değişiklik Teslim Süresi)</td>
+                <td><span class="badge badge-blue">Hız</span></td>
+                <td>Bir kod commit'inin canlı ortamda çalışır hale gelmesine kadar geçen süre.</td>
+                <td>1 günden az (çoğunlukla &lt;1 saat)</td>
+                <td>1 ila 6 ay arası</td>
+              </tr>
+              <tr>
+                <td><strong>3. Change Failure Rate (CFR)</strong><br>(Değişiklik Hata Oranı)</td>
+                <td><span class="badge badge-green">İstikrar</span></td>
+                <td>Canlıya alınan dağıtımların yüzde kaçının hizmet kesintisine veya acil düzeltmeye (hotfix/rollback) yol açtığı.</td>
+                <td>%0 – %5</td>
+                <td>%16 – %30+</td>
+              </tr>
+              <tr>
+                <td><strong>4. Failed Deployment Recovery Time</strong><br>(Kurtarma Süresi / MTTR)</td>
+                <td><span class="badge badge-green">İstikrar</span></td>
+                <td>Canlı ortamda bir hata veya kesinti oluştuğunda hizmetin yeniden sağlıklı hale getirilme süresi.</td>
+                <td>1 saatten az</td>
+                <td>1 hafta – 1 ay</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Teknik Metrikleri İş Metriklerine Bağlamak</h4>
+        <p>
+          Üst yönetim ve iş paydaşları için teknik metrikler tek başına anlamlı olmayabilir. Bu yüzden DORA metrikleri <strong>iş sonuçlarıyla (Business Outcomes)</strong> ilişkilendirilmelidir:
+        </p>
+        <ul>
+          <li><strong>Müşteri Etkisi:</strong> Dönüşüm oranı (conversion rate), sepet terk oranı, Net Tavsiye Skoru (NPS), müşteri kaybı (churn).</li>
+          <li><strong>Finansal Etki:</strong> Yeni özelliğin gelir katkısı, işlem başına bulut maliyeti (FinOps Unit Economics), kesinti kaynaklı gelir kaybının azalması.</li>
+          <li><strong>Zaman Bazlı İş Metrikleri:</strong> Fikirden nakde dönüşüm süresi (<em>Idea-to-Cash / Time-to-Value</em>).</li>
+        </ul>
+
+        <h3 id="m7-kpi">7.2 Performans Göstergeleri ve SPACE Çerçevesi</h3>
+        <p>
+          Sadece kod satırı sayısı, commit adedi veya kapatılan ticket sayısı gibi <strong>gösteriş metrikleri (vanity metrics)</strong> sistemi manipülasyona açık hale getirir (<em>Goodhart Yasası: "Bir ölçüt hedef haline geldiğinde iyi bir ölçüt olmaktan çıkar"</em>). Bütüncül geliştirici verimliliği için <strong>SPACE Framework</strong> kullanılır:
+        </p>
+
+        <div class="grid-5">
+          <div class="card">
+            <div class="card-title">S — Satisfaction</div>
+            <p>Geliştirici memnuniyeti, tükenmişlik (burnout) düzeyi ve kullanılan araçlardan hoşnutluk.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">P — Performance</div>
+            <p>Bireysel çaba değil, sistem ve iş sonuçları: kod kalitesi, güvenilirlik ve müşteri etkisi.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">A — Activity</div>
+            <p>PR sayısı, derleme ve dağıtım adetleri (tek başına değil, bağlam içinde yorumlanır).</p>
+          </div>
+          <div class="card">
+            <div class="card-title">C — Communication</div>
+            <p>PR inceleme (review) hızı, ekip içi iş birliği kalitesi ve yeni katılanların adaptasyon süresi.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">E — Efficiency</div>
+            <p>Kesintisiz odaklanma zamanı, akış verimliliği ve onay/pipeline bekleme sürelerinin kısalığı.</p>
+          </div>
+        </div>
+
+        <h3 id="m7-iyilestirme">7.3 Sürekli İyileştirme Kültürü ve Gözlemlenebilirlik</h3>
+        <p>
+          Ölçümleme, ekipleri yargılamak veya birbirleriyle yarıştırmak için değil, <strong>kendi geçmiş performanslarına göre gelişmelerini görmek</strong> için yapılır.
+        </p>
+        <ul>
+          <li><strong>PDCA (Plan-Do-Check-Act) Döngüsü:</strong> Her retrospektifte verilerden çıkan tek bir darboğaz seçilir, iyileştirme hipotezi planlanır, uygulanır ve sonraki döngüde etkisi ölçülür.</li>
+          <li><strong>Gözlemlenebilirliğin (Observability) 3 Sütunu:</strong> <em>Metrics</em> (sayısal zaman serileri — ne oldu?), <em>Logs</em> (ayrıntılı olay kayıtları — neden oldu?), <em>Distributed Traces</em> (isteklerin mikroservisler arası yolculuğu — nerede yavaşladı?).</li>
+          <li><strong>Eyleme Dönüştürülebilir Alarmlar (Actionable Alerts):</strong> Gürültülü ve sahte alarmlar "alarm yorgunluğuna" (alert fatigue) yol açar. Sadece insan müdahalesi gerektiren, SLO yakım hızını (burn rate) tehdit eden durumlar için çağrı (page) üretilir.</li>
+        </ul>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODÜL 8 -->
+      <!-- ========================================================= -->
+      <section class="module" id="modul-8">
+        <div class="module-header">
+          <span class="module-number">8</span>
+          <div>
+            <h2>Paylaşım, Liderlik ve Evrim</h2>
+            <div class="module-subtitle">Deneyimsel öğrenme, blameless kültür ve dönüşümcü DevOps liderliği</div>
+          </div>
+        </div>
+
+        <h3 id="m8-ogrenme">8.1 Deneyimsel Öğrenme (Experiential Learning)</h3>
+        <p>
+          Teknoloji hızla değişirken geleneksel sınıf içi tek yönlü eğitimler tek başına yeterli olmaz. Yüksek performanslı DevOps organizasyonları öğrenmeyi günlük çalışma ritminin doğal bir parçasına dönüştürür:
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🥋 DevOps Dojos</div>
+            <p>Ekiplerin 4–6 hafta boyunca deneyimli koçlarla kendi gerçek ürün ve kodları üzerinde çalışarak CI/CD, TDD ve otomasyon kaslarını geliştirdiği uygulamalı öğrenme alanlarıdır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">🌐 Communities of Practice (CoP) / Guilds</div>
+            <p>Farklı ürün ekiplerindeki ortak ilgi alanına sahip kişilerin (ör. Kubernetes, Güvenlik, Frontend) bilgi, standart ve çözüm paylaşımı için düzenli buluştuğu yatay topluluklardır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">👥 Pair & Mob Programming</div>
+            <p>Karmaşık problemlerin iki kişi veya tüm ekip tarafından ortak ekranda çözülmesi; kod kalitesini artırır ve tek kişiye bağımlılığı ("Bus Factor") ortadan kaldırır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">💡 İç Konferanslar & Hackathonlar</div>
+            <p>Kurum içi "Tech Talks", "Demo Days" ve yenilikçi fikirlerin prototiplendiği hackathonlar, farklı ekipler arasındaki görünmez duvarları yıkar.</p>
+          </div>
+        </div>
+
+        <h3 id="m8-blameless">8.2 Blameless Kültür (Suçlamasız Postmortem)</h3>
+        <p>
+          Karmaşık sosyo-teknik sistemlerde hatalar kaçınılmazdır. <strong>Blameless (Suçlamasız) Kültür</strong>, hesap verebilirliğin olmaması demek değildir; aksine <em>"Kim hata yaptı?"</em> sorusu yerine <em>"Sistemimiz bu hatanın oluşmasına nasıl izin verdi ve bunu bir daha imkânsız kılmak için sistemi nasıl güçlendirebiliriz?"</em> sorusuna odaklanmaktır.
+        </p>
+
+        <div class="callout danger">
+          <div class="callout-title">🧠 Sidney Dekker — Adil Kültür (Just Culture) İlkesi</div>
+          <p>
+            "İnsan hatası bir araştırmanın <strong>sonucu değil, başlangıç noktasıdır</strong>." Bir mühendis yanlışlıkla üretim veritabanını silebiliyorsa, sorun mühendisin dikkatsizliği değil; yetkilendirme sınırlarının, onay mekanizmalarının ve otomatik yedekleme/geri dönüş tasarımının eksikliğidir.
+          </p>
+        </div>
+
+        <details open>
+          <summary>Örnek Suçlamasız Postmortem (Olay Sonrası İnceleme) Şablonu</summary>
+          <ul>
+            <li><strong>1. Olay Özeti ve Etki:</strong> Ne oldu, kaç kullanıcı etkilendi, toplam kesinti süresi ve harcanan Error Budget miktarı.</li>
+            <li><strong>2. Zaman Çizelgesi (Timeline):</strong> Dakika dakika tespit, müdahale, azaltma (mitigation) ve tam iyileşme (resolution) adımları.</li>
+            <li><strong>3. Katkıda Bulunan Faktörler (5 Neden Analizi):</strong> Tek bir kişiyi değil, teknik, süreçsel ve mimari zayıflıkları ortaya çıkaran analiz.</li>
+            <li><strong>4. İyi Giden Şeyler:</strong> Hızlı alarm çalışması, etkin ChatOps koordinasyonu veya sorunsuz rollback gibi güçlü yönler.</li>
+            <li><strong>5. Aksiyon Maddeleri (Sahipli & Tarihli):</strong> Hatanın tekrarını engelleyecek somut mühendislik görevleri (ör. "Prod DB silme yetkisini kaldır", "Otomatik canary durdurma kuralı ekle") — doğrudan backlog'a öncelikli olarak girilir.</li>
+          </ul>
+        </details>
+
+        <h3 id="m8-liderlik">8.3 DevOps Liderliği ve Sürekli Evrim</h3>
+        <p>
+          DevOps dönüşümünde liderin rolü, geleneksel <strong>komuta ve kontrol (Command & Control)</strong> yöneticiliğinden <strong>Dönüşümcü (Transformational) ve Hizmetkâr (Servant) Liderliğe</strong> evrilir.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Boyut</th>
+                <th>Geleneksel Yönetici</th>
+                <th>DevOps Lideri (Dönüşümcü & Hizmetkâr)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Karar Alma</strong></td>
+                <td>Merkezi; mikro yönetim ve onay zincirleri.</td>
+                <td>Dağıtık; bilgiyi ve yetkiyi kararın en yakın olduğu ekibe devreder.</td>
+              </tr>
+              <tr>
+                <td><strong>Vizyon</strong></td>
+                <td>Kısa vadeli görev ve teslim tarihi takibi.</td>
+                <td>Net, ilham verici yön ve müşteri değeri odaklı strateji çizer.</td>
+              </tr>
+              <tr>
+                <td><strong>Engeller</strong></td>
+                <td>Ekiplerin kendi başına çözmesini bekler.</td>
+                <td>Organizasyonel, bürokratik ve finansal engelleri bizzat kaldırır.</td>
+              </tr>
+              <tr>
+                <td><strong>Hata Tepkisi</strong></td>
+                <td>Suçlu arar, yeni onay katmanları ekler.</td>
+                <td>Psikolojik güvenliği korur, öğrenmeyi ve otomasyonu destekler.</td>
+              </tr>
+              <tr>
+                <td><strong>Gelişim</strong></td>
+                <td>Sadece teslimat hızına odaklanır.</td>
+                <td>Ekibin öğrenme zamanını, teknik borç temizliğini ve sağlığını korur.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Eğitim Sonrası Uygulama Kontrol Listesi</h4>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c1" /><label for="c1">Değer akışımızı (Value Stream) haritaladık ve en büyük darboğazımızı belirledik.</label></li>
+          <li><input type="checkbox" id="c2" /><label for="c2">Tüm kritik uygulamalar için otomatik CI testleri ve DevSecOps güvenlik taramaları aktif.</label></li>
+          <li><input type="checkbox" id="c3" /><label for="c3">Kritik servisler için SLI, SLO ve Error Budget politikalarını tanımladık.</label></li>
+          <li><input type="checkbox" id="c4" /><label for="c4">DORA metriklerini (Deployment Frequency, Lead Time, CFR, MTTR) düzenli ölçüp trendleri takip ediyoruz.</label></li>
+          <li><input type="checkbox" id="c5" /><label for="c5">Her büyük kesinti sonrası suçlamasız (blameless) postmortem yapıp aksiyonları backlog'a alıyoruz.</label></li>
+        </ul>
+      </section>
+
+      <footer class="doc-footer">
+        <strong>DevOps Kapsamlı Eğitim Rehberi</strong> — 8 Modüllü Müfredat Dokümanı &bull; Tarayıcıdan <code>Ctrl+P / Cmd+P</code> ile temiz PDF çıktısı alabilirsiniz.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Dark / Light Theme Toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      try { localStorage.setItem("devops-doc-theme", next); } catch (e) {}
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem("devops-doc-theme");
+        if (saved) document.documentElement.setAttribute("data-theme", saved);
+      } catch (e) {}
+    })();
+
+    // Mobile Sidebar Toggle
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    // Close mobile sidebar when clicking a link
+    document.querySelectorAll(".toc a").forEach(a => {
+      a.addEventListener("click", () => {
+        if (window.innerWidth <= 900) {
+          document.getElementById("sidebar").classList.remove("open");
+        }
+      });
+    });
+
+    // Reading Progress Bar
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("progress-bar").style.width = pct + "%";
+    });
+
+    // TOC Search Filter
+    function filterTOC() {
+      const q = document.getElementById("tocSearch").value.toLowerCase().trim();
+      document.querySelectorAll(".toc-group").forEach(group => {
+        const text = group.innerText.toLowerCase();
+        group.style.display = text.includes(q) ? "block" : "none";
+      });
+    }
+
+    // Active Section Highlighting
+    const sections = document.querySelectorAll("section.module, h3[id]");
+    const tocLinks = document.querySelectorAll(".toc a");
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          tocLinks.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+          });
+        }
+      });
+    }, { rootMargin: "-15% 0px -70% 0px" });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
